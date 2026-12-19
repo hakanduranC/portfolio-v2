@@ -208,10 +208,10 @@ const picks = projects.filter((p) => p.data.featured).sort((a, b) => a.data.orde
         if (!isIntersecting || reveals.has(target) || target.matches(':focus-within, :target')) continue;
         const group = target.parentElement!;
         const delay = delays.get(group) ?? 0;
-        delays.set(group, Math.min(delay + 100, 200));
+        delays.set(group, Math.min(delay + 140, 280));
         const animation = target.animate(
           [{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'translateY(0)' }],
-          { duration: 600, delay, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' },
+          { duration: 900, delay, easing: 'cubic-bezier(0.25, 0.6, 0.35, 1)', fill: 'backwards' },
         );
         reveals.set(target, animation);
         animation.onfinish = animation.oncancel = () => reveals.delete(target);
