@@ -1,0 +1,104 @@
+---
+import WorkArt from './WorkArt.astro';
+import Icon from './Icon.astro';
+import { getCollection } from 'astro:content';
+const entries = (await getCollection('projects'))
+  .filter((p) => p.data.hackathon)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<section id="hackathons" class="block-section">
+  <div class="heading">
+    <h2>Hackathons &amp; research</h2>
+  </div>
+  {entries.map(({ id, data: entry }) => (
+    <article class="event">
+      <WorkArt kind={id} />
+      <div class="event-name">
+        <p>{entry.context}</p>
+        <h3>{entry.title}</h3>
+      </div>
+      <div class="result">
+        <p>{entry.description}</p>
+        {entry.repo && (
+          <a class="project-link" href={entry.repo} aria-label={'View ' + entry.title + ' on GitHub'}>
+            <Icon name="github" size={16} />
+            {id === 'scout' ? 'Synthetic demo on GitHub' : 'View on GitHub'}
+            <Icon name="external" size={15} />
+          </a>
+        )}
+      </div>
+    </article>
+  ))}
+</section>
+<style>
+  .event {
+    display: grid;
+    grid-template-columns: clamp(139px, 15%, 178px) 31% 1fr;
+    gap: clamp(18px, 2.4vw, 36px);
+    align-items: center;
+    padding: 24px 0;
+  }
+  .event:first-of-type {
+    padding-top: 0;
+  }
+  .event:last-of-type {
+    padding-bottom: 0;
+  }
+  .event + .event {
+    border-top: 1px solid var(--line);
+  }
+  .event-name p {
+    color: var(--color-muted);
+    font-size: 14px;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  .event h3 {
+    font: 760 clamp(18px, 1.55vw, 22px)/1.28 var(--font-display);
+    letter-spacing: -0.033em;
+    margin-top: 6px;
+    text-wrap: balance;
+  }
+  .result {
+    color: var(--grey);
+    letter-spacing: -0.012em;
+    text-wrap: pretty;
+  }
+  .result a {
+    margin-top: 9px;
+  }
+  @media (max-width: 910px) {
+    .event {
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 8px 22px;
+    }
+    .event :global(.work-art) {
+      grid-row: 1/3;
+    }
+    .result {
+      grid-column: 2;
+      font-size: 15px;
+    }
+  }
+  @media (max-width: 610px) {
+    .event {
+      grid-template-columns: 30% minmax(0, 1fr);
+      gap: 14px;
+    }
+    .event :global(.work-art) {
+      grid-row: auto;
+      border-radius: 9px;
+    }
+    .event h3 {
+      font-size: 17px;
+    }
+    .event-name p {
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .result {
+      grid-column: 1/-1;
+    }
+  }
+</style>

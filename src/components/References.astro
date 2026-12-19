@@ -1,0 +1,283 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+const letters = (await getCollection('references')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<section id="references" class="block-section">
+  <div class="heading">
+    <h2>References</h2>
+  </div>
+  <div class="letters">
+    {letters.map(({ data: letter }) => (
+      <article class="testimonial">
+        <div class="by-company">
+          <img src={letter.logo} width="64" height="41" alt="" loading="lazy" />
+          <div>
+            <h3>{letter.company}</h3>
+            <span>
+              {letter.date}
+              {letter.translated ? ' · Translated from German' : ''}
+            </span>
+          </div>
+        </div>
+        <blockquote>“{letter.quote}”</blockquote>
+        <div class="signature">
+          {letter.signers.map(({ name, role }) => (
+            <div>
+              <strong>{name}</strong>
+              <span>{role}</span>
+            </div>
+          ))}
+        </div>
+        <a
+          class="preview-link"
+          href={letter.pdf}
+          data-title={letter.company}
+          aria-label={'Preview ' + letter.company + ' reference letter (PDF)'}
+        >
+          <span class="seal">
+            <Icon name="paper" size={19} />
+          </span>{' '}
+          View letter{' '}
+          <span class="pdf-label">
+            PDF <Icon name="external" size={15} />
+          </span>
+        </a>
+      </article>
+    ))}
+  </div>
+  <dialog id="letter-preview" aria-labelledby="letter-title">
+    <div class="viewer-actions">
+      <h3 id="letter-title"></h3>
+      <a class="original" target="_blank" rel="noopener">
+        Open PDF <Icon name="external" size={16} />
+      </a>
+      <a class="save" download aria-label="Download reference letter">
+        <Icon name="download" size={19} />
+      </a>
+      <button type="button" aria-label="Close reference preview" autofocus>
+        <Icon name="close" size={22} />
+      </button>
+    </div>
+    <div class="document-slot"></div>
+  </dialog>
+</section>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#letter-preview')!;
+  const holder = dialog.querySelector<HTMLElement>('.document-slot')!;
+  const title = dialog.querySelector<HTMLElement>('h3')!;
+  if (typeof dialog.showModal === 'function' && navigator.pdfViewerEnabled !== false) {
+    document.querySelectorAll<HTMLAnchorElement>('a[data-title]').forEach((link) => {
+      link.onclick = (event) => {
+        if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+        event.preventDefault();
+        title.textContent = link.dataset.title || 'Reference';
+        dialog.querySelectorAll('a').forEach((a) => (a.href = link.href));
+        const frame = document.createElement('object');
+        frame.type = 'application/pdf';
+        frame.setAttribute('aria-label', title.textContent + ' reference letter');
+        frame.data = link.href + '#view=FitH';
+        frame.textContent = 'Select Open PDF to read this letter in your browser.';
+        holder.replaceChildren(frame);
+        dialog.showModal();
+      };
+    });
+    dialog.querySelector('button')!.onclick = () => dialog.close();
+    dialog.onclick = (e) => {
+      if (e.target === dialog) dialog.close();
+    };
+    dialog.onclose = () => holder.replaceChildren();
+  }
+</script>
+<style>
+  .letters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .testimonial {
+    padding: clamp(20px, 2vw, 30px);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .testimonial:hover,
+  .testimonial:focus-within {
+    border-color: var(--blue);
+  }
+  .by-company {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+  }
+  .by-company img {
+    background: white;
+    object-fit: contain;
+    padding: 5px;
+    border-radius: 7px;
+    flex-shrink: 0;
+    width: 65px;
+    height: 44px;
+  }
+  .by-company h3 {
+    font-size: 17px;
+    font-weight: 690;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+  }
+  .by-company span,
+  .signature span {
+    font-size: 13px;
+    color: var(--color-muted);
+    display: block;
+    line-height: 1.38;
+    margin-top: 4px;
+  }
+  blockquote {
+    font-size: clamp(17px, 1.38vw, 20px);
+    line-height: 1.52;
+    letter-spacing: -0.025em;
+    margin: 26px 0;
+  }
+  .signature {
+    display: grid;
+    gap: 10px;
+    margin-top: auto;
+  }
+  .signature strong {
+    font-size: 15px;
+    font-weight: 650;
+  }
+  .preview-link {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 620;
+    color: var(--blue);
+    border-top: 1px solid var(--line);
+    padding-top: 17px;
+    margin-top: 22px;
+  }
+  .preview-link:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .seal {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    margin: 3px 7px 3px 3px;
+    background: #edb54624;
+    color: #925908;
+    border: 1px solid #d99a2e;
+    outline: 1px dashed #dc9b37;
+    outline-offset: 3px;
+    border-radius: 50%;
+  }
+  :global(.dark) .seal {
+    color: #ffcd65;
+  }
+  .pdf-label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: auto;
+    color: var(--color-muted);
+    font-weight: 500;
+    font-size: 12px;
+  }
+  dialog {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--panel);
+    color: var(--ink);
+    margin: auto;
+    width: min(94vw, 920px);
+    height: 90dvh;
+    overflow: hidden;
+  }
+  dialog::backdrop {
+    background: #081227b8;
+  }
+  :global(html:has(#letter-preview[open])) {
+    overflow: hidden;
+  }
+  .viewer-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 0 18px;
+    height: 64px;
+  }
+  .viewer-actions h3 {
+    font-weight: 670;
+    margin-right: auto;
+    line-height: 1.18;
+  }
+  .viewer-actions a,
+  .viewer-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-size: 14px;
+    white-space: nowrap;
+    min-height: 40px;
+  }
+  .viewer-actions a {
+    color: var(--blue);
+  }
+  .document-slot {
+    height: calc(100% - 64px);
+  }
+  .document-slot :global(object) {
+    width: 100%;
+    height: 100%;
+  }
+  @media (max-width: 960px) {
+    .letters {
+      grid-template-columns: 1fr;
+    }
+    .testimonial {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      column-gap: 24px;
+    }
+    .signature {
+      margin-top: 20px;
+    }
+    blockquote {
+      grid-area: 1/2/3/3;
+      margin: 0;
+      align-self: center;
+    }
+    .preview-link {
+      grid-column: 1/-1;
+    }
+  }
+  @media (max-width: 660px) {
+    .testimonial {
+      display: flex;
+    }
+    .signature {
+      margin: 0;
+    }
+    blockquote {
+      margin: 20px 0;
+    }
+    .viewer-actions {
+      gap: 13px;
+      padding: 0 12px;
+    }
+    .viewer-actions h3 {
+      font-size: 14px;
+    }
+  }
+</style>

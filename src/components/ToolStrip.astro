@@ -1,0 +1,178 @@
+---
+import { icons } from '@iconify-json/logos';
+const tools = [
+  ['python', 'Python'],
+  ['react', 'React'],
+  ['typescript-icon', 'TypeScript'],
+  ['docker-icon', 'Docker'],
+  ['aws', 'AWS'],
+  ['postgresql', 'PostgreSQL'],
+  ['n8n-icon', 'n8n'],
+  ['terraform-icon', 'Terraform'],
+  ['kubernetes', 'Kubernetes'],
+  ['django-icon', 'Django'],
+  ['google-cloud', 'Google Cloud'],
+  ['gitlab-icon', 'GitLab CI'],
+  ['grafana', 'Grafana'],
+  ['github-actions', 'GitHub Actions'],
+].map(([key, name]) => {
+  const icon = icons.icons[key];
+  const width = icon.width ?? icons.width,
+    height = icon.height ?? icons.height;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}">${icon.body}</svg>`;
+  return { key, name, src: 'data:image/svg+xml,' + encodeURIComponent(svg) };
+});
+---
+
+<section class="tool-strip" aria-label="Technologies">
+  <div class="tool-window">
+    <div class="tool-track">
+      {[false, true].map((duplicate) => (
+        <ul aria-hidden={duplicate ? 'true' : undefined}>
+          {tools.map(({ key, name, src }) => (
+            <li>
+              <img alt="" class={key} src={src} width="30" height="30" />
+              {name}
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+  <button type="button" aria-label="Pause scrolling technologies" class="motion-toggle" hidden>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M4 2h3v12H4zm5 0h3v12H9z" />
+    </svg>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M4 1.5 14 8 4 14.5Z" />
+    </svg>
+  </button>
+</section>
+<script>
+  const root = document.querySelector<HTMLElement>('.tool-strip')!;
+  const toggle = root.querySelector<HTMLButtonElement>('button')!;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  function update() {
+    toggle.hidden = motion.matches;
+    root.classList.toggle('animated', !motion.matches);
+  }
+  update();
+  motion.addEventListener('change', update);
+  toggle.onclick = () => {
+    const paused = root.classList.toggle('paused');
+    toggle.setAttribute(
+      'aria-label',
+      paused ? 'Resume scrolling technologies' : 'Pause scrolling technologies',
+    );
+  };
+</script>
+<style>
+  .tool-strip {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 1px solid var(--line);
+    padding: 25px 0;
+  }
+  .tool-window {
+    flex: 1;
+    min-width: 0;
+  }
+  .tool-track ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 36px;
+    justify-content: center;
+  }
+  .tool-track li {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 710;
+    letter-spacing: -0.035em;
+    color: var(--grey);
+    white-space: nowrap;
+  }
+  .tool-track img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+  }
+  .tool-track img:is(.aws, .n8n-icon, .docker-icon) {
+    width: 36px;
+  }
+  :global(.dark) .tool-track img:is(.aws, .django-icon) {
+    background: white;
+    border-radius: 5px;
+    padding: 3px;
+  }
+  .tool-track ul + ul,
+  .motion-toggle[hidden],
+  .motion-toggle svg + svg,
+  .paused button svg:first-child {
+    display: none;
+  }
+  .paused button svg + svg {
+    display: block;
+  }
+  .motion-toggle {
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--color-muted);
+    width: 34px;
+    height: 34px;
+  }
+  .motion-toggle:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+  .animated .tool-window {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, black 4%, black 96%, transparent);
+  }
+  .animated .tool-track {
+    display: flex;
+    width: max-content;
+    animation: drift 55s linear infinite;
+  }
+  .animated .tool-track ul {
+    display: flex;
+    flex-wrap: nowrap;
+    column-gap: clamp(36px, 4vw, 60px);
+    padding-right: clamp(36px, 4vw, 60px);
+  }
+  .animated.paused .tool-track {
+    animation-play-state: paused;
+  }
+  @media (hover: hover) {
+    .tool-window:hover .tool-track {
+      animation-play-state: paused;
+    }
+  }
+  @keyframes drift {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (max-width: 700px) {
+    .tool-strip {
+      padding: 17px 0;
+      gap: 8px;
+    }
+    .tool-track li {
+      font-size: 15px;
+      gap: 8px;
+    }
+    .tool-track img {
+      height: 24px;
+      width: 24px;
+    }
+    .tool-track ul {
+      gap: 14px 20px;
+    }
+  }
+</style>

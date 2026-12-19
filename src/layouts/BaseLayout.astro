@@ -14,13 +14,13 @@ const { title, description, ogImage } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <BaseHead title={title} description={description} ogImage={ogImage} />
   </head>
-  <body>
+  <body id="top">
     <Header />
-    <main>
+    <main id="main">
       <slot />
     </main>
     <Footer />

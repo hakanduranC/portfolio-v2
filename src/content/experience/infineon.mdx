@@ -1,15 +1,14 @@
 ---
 company: "Infineon Technologies AG"
-role: "AI Agent Intern & Master's Thesis Student"
+roles:
+  - title: "Master’s Thesis Student"
+    period: "Mar 2026 — Sep 2026"
+  - title: "AI Agent Intern"
+    period: "Feb 2026 — Mar 2026"
 type: "Full-time"
-period: "Mar 2026 — Sep 2026"
 location: "Munich, Germany"
 logo: "/logos/infineon.png"
-bullets:
-  - "Designed and implemented an <strong>agentic LLM system for executive decision support</strong>, connecting weekly KPI reports with business-language questions over the same data."
-  - "Built a shared, expert-reviewed <strong>semantic context</strong> and searchable business-name lookup, using Python, LangGraph, LangChain, DuckDB, and Impala/SQL."
-  - "Developed a <strong>weekly summary pipeline</strong>: bounded agents select reporting levels and organize findings, while analytical tools measure contributions and check report accounting."
-  - "Implemented a <strong>tool-first conversational agent</strong> with progressive tool disclosure, guarded read-only Text-to-SQL, and conversation history."
-  - "Built an evaluation harness with independent reference queries, and delivered the system through a <strong>Dash interface</strong>, Docker Compose, and scheduled reporting."
+bullets: ["Designed a reporting assistant that uses 20 analytics tools through MCP and falls back to read-only SQL for questions they can’t answer.", "Built an evaluation harness that compared the assistant’s answers with independent SQL queries on company data.", "Deployed the Dash application and its MCP servers together with Docker Compose in Infineon’s environment."]
+tools: ["Python", "LangGraph", "MCP", "DuckDB", "SQL", "Docker Compose"]
 order: 1
 ---

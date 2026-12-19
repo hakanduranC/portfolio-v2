@@ -1,14 +1,209 @@
 ---
-const year = new Date().getFullYear();
+import Icon from './Icon.astro';
 ---
 
-<footer class="border-t border-border py-8">
-  <div class="max-w-[1200px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted" style="padding: 0 clamp(20px, 5vw, 56px);">
-    <span>&copy; {year} Hakan Duran</span>
-    <div class="flex items-center gap-6">
-      <a href="https://github.com/hakanduranC" target="_blank" rel="noopener" class="hover:text-foreground transition-colors">GitHub</a>
-      <a href="https://linkedin.com/in/hakanduran98" target="_blank" rel="noopener" class="hover:text-foreground transition-colors">LinkedIn</a>
-      <a href="mailto:contact@hakanduran.me" class="hover:text-foreground transition-colors">Email</a>
+<footer id="contact" class="wrap">
+  <div class="contact">
+    <div class="contact-info">
+      <h2>Get in touch</h2>
+      <div class="mail-row">
+        <a href="mailto:contact@hakanduran.me" class="address">
+          contact@hakanduran.me
+        </a>
+        <button class="icon-control copy" aria-label="Copy email address" title="Copy email address">
+          <Icon name="copy" size={19} />
+          <Icon name="check" size={19} />
+        </button>
+        <span class="copy-result" aria-live="polite"></span>
+      </div>
+      <div class="contact-links">
+        <a href="https://linkedin.com/in/hakanduran98">
+          <Icon name="linkedin" size={18} />
+          LinkedIn
+        </a>
+        <a href="https://github.com/hakanduranC">
+          <Icon name="github" size={20} />
+          GitHub
+        </a>
+        <a href="tel:+491776247093">
+          <Icon name="phone" size={18} />
+          Call
+        </a>
+      </div>
     </div>
+    <svg
+      class="postmark"
+      viewBox="0 0 500 245"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.2"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
+      <circle cx="322" cy="121" r="94" fill="var(--disc)" stroke="none" />
+      <path
+        d="M29 183c36-36 130 6 128-59-2-48-71-30-49 19 27 61 136 42 169-12"
+        stroke-dasharray="6 9"
+        stroke-width="3"
+      />
+      <path d="M64 69h110M46 69h7m20 0q7-22 28-17 13-37 44-4 14-1 19 21M385 172h103m-91 0q3-15 18-15 17-40 39-1 18-4 23 16m-33 12h30m-98 0h52" />
+      <g stroke="#153982" stroke-width="3">
+        <path d="M180 100 432 22 333 186 281 141 245 173 249 123Z" fill="#f8fbff" />
+        <path d="M249 123 432 22 274 135 245 173Z" fill="#83aaff" />
+        <path d="M245 173 274 135 288 147Z" fill="#254cd8" />
+        <path d="M274 135 432 22" />
+      </g>
+      <path d="M184 124l33 11m-19 9 18 5m98 58-13 12m29-7-4 14m-29-32-19 9" />
+    </svg>
+  </div>
+  <div class="foot">
+    <span>© {new Date().getFullYear()} Hakan Duran</span>
+    <a href="/blog">Writing</a>
+    <a href="#top">
+      Back to top <Icon name="up" size={15} />
+    </a>
   </div>
 </footer>
+<style>
+  .contact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: clamp(42px, 5vw, 72px) 0;
+  }
+  .contact-info h2 {
+    font: 775 clamp(42px, 5.1vw, 72px)/1.1 var(--font-display);
+    letter-spacing: -0.065em;
+  }
+  .mail-row,
+  .contact-links,
+  .contact-links a,
+  .foot,
+  .foot a {
+    display: flex;
+    align-items: center;
+  }
+  .mail-row {
+    gap: 12px;
+    margin: 17px 0 29px;
+    position: relative;
+  }
+  .address {
+    color: var(--blue);
+    font-size: clamp(20px, 2.1vw, 29px);
+    font-weight: 540;
+    letter-spacing: -0.035em;
+  }
+  .copy {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--grey);
+    width: 40px;
+    height: 40px;
+  }
+  .copy:hover,
+  .copy.copied {
+    color: var(--blue);
+    border-color: currentColor;
+  }
+  .copy-result {
+    position: absolute;
+    top: calc(100% + 2px);
+    color: var(--blue);
+    font-size: 13px;
+  }
+  .contact-links {
+    gap: 26px;
+    flex-wrap: wrap;
+  }
+  .contact-links a,
+  .foot a {
+    gap: 8px;
+    font-weight: 580;
+  }
+  .contact-links a {
+    font-size: 16px;
+  }
+  .contact-links a:hover,
+  .foot a:hover,
+  .address:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .foot {
+    justify-content: space-between;
+    color: var(--color-muted);
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    padding: 22px 0 30px;
+  }
+  .postmark {
+    width: 43%;
+    color: var(--blue);
+  }
+  @media (max-width: 760px) {
+    .contact {
+      position: relative;
+      display: block;
+    }
+    .postmark {
+      width: 32%;
+      position: absolute;
+      right: 0;
+      top: 28%;
+      z-index: -1;
+    }
+  }
+  @media (max-width: 610px) {
+    .contact {
+      padding: 38px 0;
+    }
+    .contact-info h2 {
+      font-size: clamp(32px, 8.4vw, 44px);
+    }
+    .mail-row {
+      margin: 18px 0 24px;
+      gap: 8px;
+    }
+    .address {
+      font-size: clamp(18px, 5.2vw, 22px);
+    }
+    .contact-links {
+      gap: clamp(13px, 4.5vw, 21px);
+    }
+    .contact-links a {
+      gap: 6px;
+      font-size: 14px;
+    }
+    .postmark {
+      width: 31%;
+      top: 24px;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .foot {
+      font-size: 12px;
+    }
+  }
+</style>
+<script>
+  const copy = document.querySelector<HTMLButtonElement>('.copy')!;
+  const result = document.querySelector<HTMLElement>('.copy-result')!;
+  let reset: number;
+  copy.onclick = async () => {
+    clearTimeout(reset);
+    try {
+      await navigator.clipboard.writeText('contact@hakanduran.me');
+      copy.classList.add('copied');
+      result.textContent = 'Email copied.';
+    } catch {
+      result.textContent = 'Select the address to copy it.';
+    }
+    reset = window.setTimeout(() => {
+      copy.classList.remove('copied');
+      result.textContent = '';
+    }, 2600);
+  };
+</script>

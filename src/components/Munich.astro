@@ -1,0 +1,120 @@
+---
+import { getImage } from 'astro:assets';
+import photo from '../../public/profile.jpg';
+const portrait = await getImage({ src: photo, width: 960, format: 'webp', quality: 89 });
+const houses = [
+  [0, 417, 52],
+  [49, 398, 42],
+  [88, 423, 46],
+  [133, 392, 53],
+  [184, 377, 50],
+  [230, 412, 45],
+  [475, 407, 59],
+  [530, 425, 48],
+  [579, 399, 57],
+  [637, 384, 48],
+];
+const towers = [108, 162];
+const repeat = (n: number) => Array.from({ length: n }, (_, i) => i);
+---
+
+<svg
+  class="munich"
+  viewBox="0 0 680 470"
+  width="680"
+  height="470"
+  role="img"
+  aria-labelledby="city-title"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title id="city-title">Hakan Duran against an illustration of Munich’s skyline</title>
+  <defs>
+    <clipPath id="profile-outline">
+      <path d="M0 503 24 490 52 481 78 470 96 460 110 457 126 441 133 399 C132 363 132 343 127 321 Q124 309 122 293 C120 284 112 282 108 276 Q102 269 102 255 C96 241 96 224 94 205 Q91 190 90 179 C88 166 85 162 85 149 Q85 128 93 115 L91 117 Q98 87 120 79 C120 65 139 50 155 42 Q169 38 180 33 Q193 25 203 24 C215 20 223 16 234 14 Q262 15 281 31 Q287 34 297 37 C308 42 315 51 325 56 Q343 68 354 92 C362 102 364 112 370 123 Q379 135 380 151 L382 160 379 157 Q382 167 381 179 L378 175 Q377 181 375 183 C374 198 371 214 368 220 Q363 237 362 250 C363 264 358 271 354 278 Q352 282 353 287 C355 294 352 303 348 307 Q346 310 343 311 C343 316 341 321 339 324 Q334 346 324 367 L324 371 325 433 338 453 356 457 364 467 377 471 390 481 449 501 504 523 542 560 573 618 599 692V800H0Z" />
+    </clipPath>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="M-1 1L1-1M0 5L5 0M4 6L6 4" stroke="currentColor" opacity=".45" stroke-width=".9" />
+    </pattern>
+    <g id="dome" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-17 184H17V4L14 0Q21-12 9-22L1-29 -9-22Q-21-12-14 0L-17 4Z" fill="var(--paper)" />
+      <path d="M-14 0Q-20-12-9-22L0-29 10-22Q21-10 14 0ZM3 5H16V183H3Z" fill="url(#hatch)" />
+      <path d="M0-44V-29M-4-39H4M-7-1Q-12-14 0-29Q11-15 6 0M-13 0H14M-17 5H17M-17 10H17M-17 40H17M-17 43H17M-17 76H17M-17 79H17M2 5V135" />
+      {[-12, -5, 7].map((x) => (
+        <path
+          d={`M${x} 32v-13q2-7 4 0v13zM${x} 69v-13q2-7 4 0v13z`}
+          fill="currentColor"
+          stroke-width=".6"
+        />
+      ))}
+      <circle cx="-6" cy="93" r="6" />
+      <path d="M-6 89v4l3 1M-12 110v27m6-27v24m14-24v23" />
+    </g>
+    <g id="pine" fill="var(--paper)">
+      <path d="M0 0V-66L-13-40 -6-42 -20-23 -10-25 -24-8H19L9-24 16-21 7-42 12-40 0-66" />
+      <path d="M0-60V-7H19L9-24 16-21 7-42 12-40 0-66Z" fill="url(#hatch)" />
+    </g>
+  </defs>
+  <circle cx="363" cy="206" r="192" fill="var(--disc)" />
+  <g stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9" fill="none">
+    <g stroke-width="1.5">
+      <path d="M101 133h81m-98 0h8m29-12h105m-99-1q4-14 20-11c7-22 36-22 42-1q15-4 21 12M458 211h35m-19-11h81m-70-1q4-18 17-12c6-15 28-16 34 2q11-1 13 9M582 263h72m-63-9h43" />
+      <path
+        d="M472 37q11 1 15 9 3-10 15-14M525 72q8-2 12 5 2-8 11-10M542 39q6 0 9 4 3-6 9-7M61 173q8-2 14 4 4-8 11-9"
+        stroke-width="2.8"
+      />
+    </g>
+    <g opacity=".58" stroke-width="1.4">
+      <path d="M2 338l17-8 14-12 7 6 25-29 19 19 17-6 28 28 15-8 20 9 22-26 12 7 25-32 28 34 57-4 115 9 30-28 20 20 16-20 12 9 24-25 7 9 11-5 8 12 16 1 21 34 12-15 11 3 31-38 14 9 11-15 32 35" />
+      <path d="m47 327 8-16 10-16-2 19 8-4 5 12m414-10 25-31-9 21 13-7-3 8 17 7m72 12 27-40-4 22 8-3 9 8 12-33-2 20 22 15M8 349l42-10 75 14 47-11m316 6 51-11 28 6 42-8 55 3" />
+    </g>
+    <g fill="var(--paper)">
+      <path d="M80 407V327l63-50 107 33v100Z" />
+      <path d="M110 328l32-49 73 9 36 40z" fill="url(#hatch)" />
+      <path d="M110 331h139M145 282v48m8-47v46m56-37 23 36" />
+      {towers.map((x, i) => (
+        <use href="#dome" transform={`translate(${x} ${222 + i * 9})`} />
+      ))}
+      <path d="M39 393v-61h-3l13-50 12 50h-4v52M49 285v-15m-3 7h6M39 334h18m-14 11v15m6-15v15" />
+      <path d="M197 440v-106l11-13 9-56 8 55 12 14v96M217 265v-13m-5 78h12m-20 6h27m-28 6h30m-29 8v31m6-32v19m8-19v25m8-24v27" />
+      <path d="M554 411l10-193h-5v-12h-5v-22h29v22h-5v12h-5l10 193M554 189h29m-29 6h29m-28 6h28m-24 11h18m-17 6h16m-8 0v140M561 184v-9h16v9m-12-9-1-28h9l-1 28m-4-28V77m-2 69v-36h4v36" />
+      {repeat(6).map((i) => (
+        <path d={`M${557 + i * 4.5} 189v11`} />
+      ))}
+    </g>
+    <g transform="translate(205 39) scale(.665)">
+      <image
+        href={portrait.src}
+        width="600"
+        height="800"
+        clip-path="url(#profile-outline)"
+        preserveAspectRatio="xMidYMid slice"
+        style="filter:grayscale(1) contrast(1.07)"
+      />
+    </g>
+    <g fill="var(--paper)">
+      <path d="M20 446v-82l40-18 50 18v88M20 365h90m-87 4h82m-70-11h60m-67 18v19m7-19v19m8-19v19m8-19v19m8-19v19m8-19v19m8-19v19" />
+      <path d="M484 470V389Q511 386 536 357 584 393 623 330L674 411V470M484 390Q567 397 623 330L653 396M524 400L536 357 541 410M623 330V304M536 357V335M623 330V411M485 400Q576 399 623 331M490 405Q571 410 625 342M503 411Q573 418 624 351" />
+      {houses.map(([x, y, w], i) => (
+        <g transform={`translate(${x} ${y})`}>
+          <path d={`M0 120V0l${w * 0.45}-26L${w} 0v120H0Z`} />
+          <path d={`M0 0l${w * 0.45}-26H${w * 0.78}L${w + 7} 0Zm1 5h${w - 2}`} fill="url(#hatch)" />
+          {repeat(6).map((j) =>
+            repeat(4).map((k) => (
+              <rect
+                x={6 + (k * (w - 11)) / 4}
+                y={12 + j * 16}
+                width={i % 2 ? 3 : 4}
+                height="7"
+                stroke-width="1"
+                fill={j === 0 ? 'currentColor' : 'none'}
+              />
+            )),
+          )}
+        </g>
+      ))}
+      {[18, 68, 141, 246, 265, 474, 501, 592, 635, 665].map((x, i) => (
+        <use href="#pine" transform={`translate(${x} 484) scale(${i % 3 === 0 ? 1.4 : 1})`} />
+      ))}
+    </g>
+  </g>
+</svg>

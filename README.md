@@ -1,22 +1,24 @@
-# Hakan Duran — Portfolio
+# Hakan Duran · [hakanduran.me](https://www.hakanduran.me/)
 
-Personal portfolio at [hakanduran.me](https://hakanduran.me), built with Astro, Tailwind CSS v4, and MDX. The existing Vercel deployment publishes changes pushed to `main`.
+My portfolio runs on Astro, MDX and Tailwind CSS. Vercel builds and deploys the static site from `main`. Pages start in dark mode and remember the visitor’s theme choice when browser storage is available.
 
-## Development
+## Run locally
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm dev
+pnpm test
+pnpm preview --host 127.0.0.1 --port 4321
 ```
 
-`pnpm test` builds the static site and checks its main routes, document links, and PDF assets. `pnpm preview` serves the production build for a visual check before pushing.
+Open http://127.0.0.1:4321. For live edits while the preview is running, use `pnpm dev --host 127.0.0.1 --port 4322`. Run `pnpm test` again to update the static build in `dist/`.
 
 ## Content
 
-- `src/content/`: experience, education, projects, skills, references, and blog posts.
-- `src/pages/index.astro`: homepage and introduction.
-- `src/pages/thesis.astro`: thesis overview and native browser PDF reader, with direct open/download links for unsupported browsers.
-- `src/components/Header.astro`: shared navigation and CV download.
+- `src/pages/index.astro` contains the introduction and selected work. Set `featured: true` for a project with a direct destination in `url`. Use `architecture: true` with a public `repo` and a direct link to the diagram or configuration in `url`. Set `hackathon: true` for an event entry. Leave `repo` empty for private work. Each section sorts independently by `order`.
+- `src/content/` also supplies employment, education, skills, letters and blog posts.
+- `src/components/Munich.astro` combines a custom skyline illustration and the portrait from `public/profile.jpg`. The portrait mask is specific to this pose.
+- `src/components/FeaturedArt.astro` contains the main project illustrations. `src/components/WorkArt.astro` covers open source and hackathons. Fonts are served locally.
+- The thesis, five-minute slides, CV, and reference letters are under `public/files/`. The PDF reader is at `/thesis/`.
 
 ## Updating documents
 

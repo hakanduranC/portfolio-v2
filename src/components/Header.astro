@@ -1,140 +1,84 @@
 ---
-import ThemeToggle from './ThemeToggle.astro';
-
-const navItems = [
-  { label: 'Home', href: '/' },
-  { label: 'Education', href: '/#education' },
-  { label: 'Experience', href: '/#experience' },
-  { label: 'Projects', href: '/#projects' },
-  { label: 'Thesis', href: '/thesis' },
-  { label: 'Blog', href: '/blog' },
-  { label: 'Contact', href: '/#contact' },
+import Icon from './Icon.astro';
+const links = [
+  ['Experience', '/#experience'],
+  ['Projects', '/#projects'],
+  ['Hackathons', '/#hackathons'],
+  ['References', '/#references'],
+  ['Thesis', '/thesis'],
+  ['Contact', '/#contact'],
 ];
-const currentPath = Astro.url.pathname;
 ---
 
-<nav id="nav" class="fixed top-0 left-0 right-0 z-50 h-16 flex items-center transition-all duration-300 border-b border-transparent">
-  <div class="max-w-[1200px] mx-auto w-full flex items-center justify-between" style="padding: 0 clamp(20px, 5vw, 56px);">
-    <!-- Logo -->
-    <a href="/" class="font-[var(--font-display)] font-bold text-lg tracking-tight transition-opacity hover:opacity-80">
-      <span class="text-primary">HAKAN</span><span class="text-foreground"> DURAN</span>
+<a class="skip" href="#main">
+  Skip to content
+</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a href="/" aria-label="Hakan Duran home" class="mark">
+      <img src="/hd.svg" width="53" height="36" alt="" />
     </a>
-
-    <!-- Desktop Links -->
-    <div class="hidden min-[1100px]:flex items-center gap-6">
-      {navItems.map((item) => (
-        <a
-          href={item.href}
-          class:list={[
-            'text-sm font-medium transition-colors hover:text-foreground',
-            currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href))
-              ? 'text-primary'
-              : 'text-muted',
-          ]}
-        >
-          {item.label}
+    <nav aria-label="Main" id="navigation">
+      {links.map(([label, url]) => (
+        <a href={url} aria-current={Astro.url.pathname.startsWith(url) ? 'page' : undefined}>
+          {label}
         </a>
       ))}
-      <ThemeToggle />
-      <a
-        href="/files/cv.pdf?v=2026-10"
-        download="Hakan-Duran-CV.pdf"
-        class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold bg-primary text-background rounded-lg transition-all hover:bg-primary-light hover:shadow-lg hover:shadow-primary-glow"
-      >
-        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        CV
+    </nav>
+    <div class="controls">
+      <button type="button" class="mode icon-control" aria-label="Dark theme" aria-pressed="true">
+        <Icon name="moon" size={21} />
+        <Icon name="sun" size={21} />
+      </button>
+      <a class="cv" href="/files/cv.pdf?v=2026-10" download="Hakan-Duran-CV.pdf">
+        Download CV <Icon name="download" size={16} />
       </a>
+      <button
+        type="button"
+        class="burger icon-control"
+        aria-expanded="false"
+        aria-label="Menu"
+        aria-controls="navigation"
+      >
+        <Icon name="menu" size={24} />
+        <Icon name="close" size={24} />
+      </button>
     </div>
-
-    <!-- Mobile hamburger -->
-    <button id="hamburger" class="min-[1100px]:hidden flex flex-col gap-[5px] p-2 cursor-pointer" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
-      <span class="block w-5 h-0.5 bg-foreground rounded transition-all origin-center"></span>
-      <span class="block w-5 h-0.5 bg-foreground rounded transition-all origin-center"></span>
-      <span class="block w-5 h-0.5 bg-foreground rounded transition-all origin-center"></span>
-    </button>
   </div>
-</nav>
-
-<!-- Mobile overlay -->
-<div id="mobile-nav" inert class="fixed inset-0 z-40 bg-background/95 backdrop-blur-xl flex flex-col items-center justify-center gap-4 overflow-y-auto py-20 opacity-0 pointer-events-none transition-opacity duration-300">
-  {navItems.map((item) => (
-    <a href={item.href} class="mobile-link text-2xl font-[var(--font-display)] font-semibold text-muted-light transition-colors hover:text-primary">
-      {item.label}
-    </a>
-  ))}
-  <div class="mobile-link mt-2"><ThemeToggle /></div>
-  <a
-    href="/files/cv.pdf?v=2026-10"
-    download="Hakan-Duran-CV.pdf"
-    class="mobile-link mt-2 px-8 py-3 text-sm font-semibold bg-primary text-background rounded-lg"
-  >
-    Download CV
-  </a>
-</div>
-
+</header>
 <script>
-  const nav = document.getElementById('nav');
-  const hamburger = document.getElementById('hamburger');
-  const mobileNav = document.getElementById('mobile-nav');
-  const spans = hamburger?.querySelectorAll('span');
-  const mobileLinks = mobileNav?.querySelectorAll('.mobile-link');
-
-  // Scroll effect
-  window.addEventListener('scroll', () => {
-    if (nav) {
-      const scrolled = window.scrollY > 40;
-      const isLight = document.documentElement.classList.contains('light');
-      nav.style.background = scrolled
-        ? (isLight ? 'rgba(255,255,255,0.85)' : 'rgba(10,10,10,0.85)')
-        : 'transparent';
-      nav.style.backdropFilter = scrolled ? 'blur(16px)' : 'none';
-      nav.style.borderBottomColor = scrolled ? 'var(--color-border)' : 'transparent';
-    }
-  }, { passive: true });
-
-  // Hamburger toggle
-  let isOpen = false;
-  function setMenuOpen(open: boolean) {
-    isOpen = open;
-    hamburger?.setAttribute('aria-expanded', String(open));
-    if (mobileNav) {
-      mobileNav.inert = !open;
-      mobileNav.style.opacity = isOpen ? '1' : '0';
-      mobileNav.style.pointerEvents = isOpen ? 'all' : 'none';
-    }
-    if (spans) {
-      spans[0].style.transform = isOpen ? 'translateY(7px) rotate(45deg)' : '';
-      spans[1].style.opacity = isOpen ? '0' : '1';
-      spans[2].style.transform = isOpen ? 'translateY(-7px) rotate(-45deg)' : '';
-    }
-    document.body.style.overflow = isOpen ? 'hidden' : '';
+  const root = document.documentElement;
+  const mode = document.querySelector<HTMLButtonElement>('.mode')!;
+  const toggle = document.querySelector<HTMLButtonElement>('.burger')!;
+  const nav = document.querySelector<HTMLElement>('#navigation')!;
+  const sync = () => mode.setAttribute('aria-pressed', String(root.classList.contains('dark')));
+  sync();
+  mode.onclick = () => {
+    const dark = root.classList.toggle('dark');
+    sync();
+    try {
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+    } catch {}
+  };
+  function showMenu(show: boolean) {
+    nav.classList.toggle('open', show);
+    toggle.setAttribute('aria-expanded', String(show));
   }
-  hamburger?.addEventListener('click', () => setMenuOpen(!isOpen));
-
-  mobileLinks?.forEach(link => {
-    link.addEventListener('click', () => {
-      if (link instanceof HTMLAnchorElement) setMenuOpen(false);
-    });
-  });
-  document.addEventListener('keydown', (event) => {
-    if (!isOpen) return;
-    if (event.key === 'Escape') {
-      setMenuOpen(false);
-      hamburger?.focus();
-    }
-    if (event.key === 'Tab') {
-      const links = mobileNav?.querySelectorAll<HTMLElement>('a, button');
-      const last = links?.[links.length - 1];
-      if (event.shiftKey && document.activeElement === hamburger) {
-        event.preventDefault();
-        last?.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        hamburger?.focus();
-      }
+  toggle.onclick = () => {
+    const open = !nav.classList.contains('open');
+    showMenu(open);
+    if (open) nav.querySelector('a')?.focus({ preventScroll: true });
+  };
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav.classList.contains('open')) {
+      showMenu(false);
+      toggle.focus();
     }
   });
-  window.matchMedia('(min-width: 1100px)').addEventListener('change', (event) => {
-    if (event.matches) setMenuOpen(false);
+  document.addEventListener('click', (e) => {
+    if (!(e.target instanceof Element && toggle.contains(e.target))) showMenu(false);
+  });
+  document.addEventListener('focusin', (e) => {
+    if (e.target instanceof Element && !e.target.closest('.mast')) showMenu(false);
   });
 </script>

@@ -28,6 +28,8 @@ const projects = defineCollection({
     context: z.string().optional(),
     period: z.string().optional(),
     featured: z.boolean().default(false),
+    architecture: z.boolean().default(false),
+    hackathon: z.boolean().default(false),
     order: z.number().default(0),
   }),
 });
@@ -36,12 +38,12 @@ const experience = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/experience' }),
   schema: z.object({
     company: z.string(),
-    role: z.string(),
+    roles: z.array(z.object({ title: z.string(), period: z.string() })).min(1),
     type: z.string(),
-    period: z.string(),
     location: z.string(),
     logo: z.string(),
     bullets: z.array(z.string()),
+    tools: z.array(z.string()),
     order: z.number(),
   }),
 });
@@ -66,7 +68,9 @@ const references = defineCollection({
     company: z.string(),
     label: z.string(),
     quote: z.string(),
-    person: z.string(),
+    signers: z.array(z.object({ name: z.string(), role: z.string() })),
+    translated: z.boolean().default(false),
+    logo: z.string(),
     date: z.string(),
     pdf: z.string(),
     order: z.number(),
@@ -77,8 +81,8 @@ const skills = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/skills' }),
   schema: z.object({
     title: z.string(),
-    icon: z.string(),
-    items: z.array(z.string()),
+    icon: z.enum(['cpu', 'cloud', 'data', 'code', 'layers', 'speech']),
+    items: z.array(z.union([z.string(), z.object({ name: z.string(), level: z.string() })])),
     order: z.number(),
   }),
 });
