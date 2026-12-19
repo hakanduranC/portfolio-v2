@@ -364,42 +364,15 @@ svg {
   display: block;
   transition: transform 0.24s ease;
 }
-/* The dark page uses illustrated prints with their own paper and ink. */
 .dark .work-art {
-  --sky: #bed6ff;
-  --canvas: #f6faff;
-  --wash: #89b3ff;
-  --shadow: #517dc7;
-  --accent: #416ed3;
-  --detail: #193872;
-  --sun: #ffc351;
-  color: #183b79;
-}
-.dark .work-art:is([data-art='everstox-ai-automation'], [data-art='scout'], [data-art='forecast']) {
-  --sky: #ffdeb2;
-  --canvas: #fff9eb;
-  --wash: #ffb36f;
-  --shadow: #ca6231;
-  --accent: #e77b41;
-  --detail: #713718;
-  --sun: #ffa13f;
-  color: #71391e;
-}
-.dark .work-art:is([data-art='commonroad-web'], [data-art='flexfitai'], [data-art='ghost-data']) {
-  --sky: #b3e8de;
-  --canvas: #f5fff9;
-  --wash: #6bcdb7;
-  --shadow: #288d83;
-  --accent: #2da791;
-  --detail: #084449;
-  color: #0c5052;
-}
-.dark .work-art:is([data-art='attribution'], [data-art='yearbook']) {
-  --sky: #d9d1ff;
-  --canvas: #fbf9ff;
-  --wash: #aba1f4;
-  --detail: #3f347b;
-  color: #463c82;
+  --sky: #c4d7ec;
+  --canvas: #edf4fd;
+  --wash: #9bbce2;
+  --shadow: #779dc6;
+  --detail: #182f4e;
+  --accent: #305991;
+  --sun: #f5b948;
+  color: #1d3e68;
 }
 .case:hover .work-art {
   transform: translateY(-5px);
