@@ -8,7 +8,12 @@ roles:
 type: "Full-time"
 location: "Munich, Germany"
 logo: "/logos/infineon.png"
-bullets: ["Designed a reporting assistant that uses 20 analytics tools through MCP and falls back to read-only SQL for questions they can’t answer.", "Built an evaluation harness that compared the assistant’s answers with independent SQL queries on company data.", "Deployed the Dash application and its MCP servers together with Docker Compose in Infineon’s environment."]
 tools: ["Python", "LangGraph", "MCP", "DuckDB", "SQL", "Docker Compose"]
 order: 1
 ---
+
+- Built a **weekly reporting pipeline** with LangGraph. Agents choose which KPI changes to investigate, and analytics tools check the totals against source data.
+- Created a **shared semantic layer** from company schemas and documentation. Domain experts reviewed the definitions used in reports and chat.
+- Connected the assistant to **20 analytics tools via MCP**. It asks for clarification when needed and can fall back to guarded, read-only SQL.
+- Built an **evaluation harness** that checks answers against independent SQL queries on company data and records each run for review.
+- Deployed the Dash application and MCP servers in Infineon’s environment with **Docker Compose** and scheduled weekly reports.

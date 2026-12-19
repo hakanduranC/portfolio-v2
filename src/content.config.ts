@@ -42,7 +42,6 @@ const experience = defineCollection({
     type: z.string(),
     location: z.string(),
     logo: z.string(),
-    bullets: z.array(z.string()),
     tools: z.array(z.string()),
     order: z.number(),
   }),

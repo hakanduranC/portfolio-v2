@@ -112,6 +112,23 @@ test('experience and letters can be read without opening a panel', async () => {
   }
 });
 
+test('experience keeps technical detail and a readable list for each employer', async () => {
+  const page = await html('index.html');
+  const history = page.slice(page.indexOf('id="experience"'), page.indexOf('id="projects"'));
+  const jobs = [...history.matchAll(/<article class="position".*?<\/article>/gs)].map(([job]) => job);
+  assert.equal(jobs.length, 4);
+  for (const [index, minimum] of [5, 5, 4, 3].entries()) {
+    const details = jobs[index].split('class="outcomes"')[1];
+    assert.ok((details.match(/<li>/g) ?? []).length >= minimum);
+    assert.match(details, /<strong>/);
+  }
+  assert.match(jobs[0], /shared semantic layer/);
+  assert.match(jobs[0], /independent SQL queries/);
+  assert.match(jobs[1], /Microsoft Intune/);
+  assert.match(jobs[2], /Docker workers/);
+  assert.match(jobs[3], /REST API endpoints/);
+});
+
 test('homepage loads local fonts and a lightweight portrait', async () => {
   const page = await html('index.html');
   assert.doesNotMatch(page, /fonts\.(googleapis|gstatic)\.com/);

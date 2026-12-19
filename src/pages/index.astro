@@ -8,8 +8,11 @@ import Hackathons from '../components/Hackathons.astro';
 import References from '../components/References.astro';
 import Skills from '../components/Skills.astro';
 import ToolStrip from '../components/ToolStrip.astro';
-import { getCollection } from 'astro:content';
-const experience = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+import { getCollection, render } from 'astro:content';
+const jobs = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+const experience = await Promise.all(
+  jobs.map(async (job) => ({ id: job.id, data: job.data, Content: (await render(job)).Content })),
+);
 const education = (await getCollection('education')).sort((a, b) => a.data.order - b.data.order);
 const projects = await getCollection('projects');
 const architecture = projects
@@ -67,7 +70,7 @@ const picks = projects.filter((p) => p.data.featured).sort((a, b) => a.data.orde
           View CV <Icon name="external" size={17} />
         </a>
       </div>
-      {experience.map(({ id, data: job }) => (
+      {experience.map(({ id, data: job, Content }) => (
         <article class="position" id={id}>
           <header>
             <span class="emblem">
@@ -81,19 +84,15 @@ const picks = projects.filter((p) => p.data.featured).sort((a, b) => a.data.orde
                   <p class="period">{period}</p>
                 </div>
               ))}
+              <ul class="tools" aria-label="Technologies used">
+                {job.tools.map((t) => (
+                  <li>{t}</li>
+                ))}
+              </ul>
             </div>
           </header>
-          <div>
-            <ul class="outcomes">
-              {job.bullets.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
-            <ul class="tools" aria-label="Technologies used">
-              {job.tools.map((t) => (
-                <li>{t}</li>
-              ))}
-            </ul>
+          <div class="outcomes">
+            <Content />
           </div>
         </article>
       ))}

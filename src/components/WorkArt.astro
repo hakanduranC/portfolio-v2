@@ -3,163 +3,119 @@ interface Props {
   kind: string;
 }
 const { kind } = Astro.props;
-const photos = kind === 'yearbook',
-  budget = kind === 'campaign-budget-agent';
-const [paper, ink, tint, accent] =
-  photos || kind === 'forecast'
-    ? ['#c8dcff', '#183d8c', '#87afff', '#386de2']
-    : budget || kind === 'scout'
-      ? ['#ffe4b6', '#663817', '#ffba5e', '#ef7639']
-      : ['#b3ebdd', '#074e51', '#69d1b6', '#179782'];
-const white = '#fffdf7';
+const gold = 'var(--sun)';
+const base = 'var(--canvas)';
+const shade = 'var(--wash)';
+const detail = 'var(--detail)';
 ---
 
 <svg
-  aria-hidden="true"
   class="work-art"
-  viewBox="0 0 480 290"
+  data-art={kind}
+  viewBox="0 0 156 112"
+  stroke="currentColor"
   fill="none"
-  stroke={ink}
-  stroke-linejoin="round"
+  aria-hidden="true"
+  stroke-width="1.8"
   stroke-linecap="round"
-  stroke-width="3"
+  stroke-linejoin="round"
 >
-  <rect x="-2" y="-2" width="484" height="294" fill={paper} stroke="none" />
-  <g opacity=".15" stroke-width="1">
-    {Array.from({ length: 14 }, (_, i) => (
-      <path d={`M-60 ${i * 36 - 260}l600 300M-60 ${i * 36 + 40}l600-300`} />
-    ))}
-  </g>
-  {photos ? (
+  {kind === 'yearbook' ? (
     <g>
-      <g transform="rotate(12 278 140)">
-        <rect x="185" y="48" width="183" height="203" rx="9" fill={ink} />
-        <rect x="185" y="42" width="183" height="203" rx="9" fill={white} />
-        <path fill={tint} d="M199 56h155v141H199z" />
-        <circle cx="318" cy="96" r="19" fill="#ffbe47" />
-        <path fill={accent} d="M199 163l65-57 90 76v15H199z" />
+      <circle cx="105" cy="43" r="29" fill={gold} stroke="none" />
+      <rect x="62" y="23" width="57" height="68" rx="3" fill={shade} transform="rotate(12 91 57)" />
+      <g transform="rotate(-9 66 56)">
+        <rect x="35" y="18" width="62" height="74" rx="3" fill={base} />
+        <path d="M41 25h50v49H41Z" fill={shade} />
+        <circle cx="56" cy="40" r="7" fill={gold} stroke="none" />
+        <path d="M41 65l10-11 8 6 15-21 17 23v12H41Z" fill={base} />
+        <path d="M64 53l8-4 5 4 1-3 7 4M44 82h24" />
       </g>
-      <g transform="rotate(-10 202 145)">
-        <rect x="111" y="47" width="182" height="204" rx="9" fill={ink} />
-        <rect x="111" y="41" width="182" height="204" rx="9" fill={white} />
-        <path fill={paper} d="M125 55h154v141H125z" />
-        <circle cx="172" cy="106" r="26" fill="#ffbc42" />
-        <path d="M211 87h57m-53 0q3-16 16-10 14-25 29 10" fill={white} stroke-width="2" />
-        <path fill={tint} d="M125 157l36-29 44 32 40-33 34 22v47H125z" />
-        <path fill={accent} d="M125 191l45-35 15 9 37-57 57 77v11H125z" />
-        <path fill={white} d="M199 143l23-35 25 34-17-8-9 10-9-9z" />
-        <path d="M126 221h64m9 0h12" />
-        <path d="M255 228q-24-15-13-23 8-4 13 5 6-9 13-4 10 9-13 22" fill="#ffbd50" />
-      </g>
-      <path d="M72 123l-15-3m26-13L68 94m32 5-3-18M382 201l12 5m-22 9 11 16" />
-    </g>
-  ) : budget ? (
-    <g>
-      <rect x="92" y="56" width="265" height="184" rx="13" fill={ink} />
-      <rect x="92" y="49" width="265" height="184" rx="13" fill={white} />
-      <path d="M92 80V62a13 13 0 0 1 13-13h239a13 13 0 0 1 13 13v18z" fill={tint} />
-      {[112, 126, 140].map((x) => (
-        <circle cx={x} cy="65" r="3.2" stroke="none" fill={ink} />
-      ))}
-      {[116, 147, 178].map((y) => (
-        <path d={`M114 ${y}h220`} stroke-width="1.4" stroke-dasharray="4 6" opacity=".45" />
-      ))}
-      {[34, 56, 48, 85, 104].map((h, i) => (
-        <rect x={124 + i * 44} y={209 - h} width="26" height={h} rx="3" fill={i === 3 ? accent : tint} />
-      ))}
-      <path d="M113 209h222M124 154l57-35 44 16 93-84m-27 2 27-2-5 25" stroke-width="5" />
-      <g transform="translate(354 189) rotate(13)">
-        <circle cx="5" cy="3" r="54" fill={ink} />
-        <circle r="54" fill={tint} />
-        <circle r="43" fill="#ffda68" />
-        <path d="M14-17c-7-10-30-7-30 5 0 14 32 7 32 22 0 13-23 17-32 6M0-30v60" stroke-width="6" />
-      </g>
-      <path d="M385 105l10-15m-2 29 19-5M68 170l-14-4m18 19-14 8" />
-    </g>
-  ) : kind === 'scout' ? (
-    <g stroke-width="6">
-      <rect x="111" y="38" width="186" height="202" rx="14" fill={white} />
-      <path d="M141 77h113m-113 36h86m-86 36h57m-57 36h41" stroke-width="10" />
-      <path d="M310 189l67 58" stroke-width="30" />
-      <circle cx="270" cy="146" r="69" fill={accent} />
-      <circle cx="270" cy="146" r="54" fill={paper} />
-      <path d="M239 146l22 22 37-45" stroke-width="10" />
-    </g>
-  ) : kind === 'attribution' ? (
-    <g stroke-width="5">
-      <path d="M148 87h174q30 0 30 30v72q0 32-32 32H148q-32 0-32-32v-72q0-30 32-30Z" fill={white} />
-      <path d="M234 87V46M116 131h-20v46h20m236 0h20v-46h-20" />
-      <circle cx="234" cy="46" r="14" fill="#ffbd4a" />
-      <rect x="144" y="116" width="179" height="73" rx="32" fill={ink} />
-      {[191, 276].map((x) => (
-        <rect x={x} y="137" width="13" height="32" rx="6" fill={tint} stroke="none" />
-      ))}
-      <circle cx="354" cy="81" r="47" fill="#ffcd68" />
-      <path d="M339 70q3-19 22-13 16 10-1 22-6 4-6 11m0 13v1" stroke-width="8" />
-    </g>
-  ) : kind === 'forecast' ? (
-    <g stroke-width="5">
-      <rect x="80" y="58" width="224" height="173" rx="14" fill={white} />
-      <path d="M80 111V70q0-12 12-12h200q12 0 12 12v41Z" fill={accent} />
-      <path d="M128 40v36m124-36v36" stroke-width="10" />
-      {[143, 184].map((y) =>
-        [117, 164, 211].map((x) => <rect x={x} y={y} width="18" height="14" rx="4" fill={tint} />),
-      )}
-      <circle cx="319" cy="168" r="80" fill="#ffcb58" />
-      <circle cx="319" cy="168" r="64" fill={white} />
-      <path d="M319 125v43l32 19" stroke-width="9" />
     </g>
   ) : kind === 'flexfitai' ? (
-    <g stroke-width="5">
-      <path d="M153 174a57 57 0 1 1 18-111 79 79 0 0 1 145 27 43 43 0 1 1 10 84Z" fill={white} />
-      <path d="M134 121h54l22-32 29 64 24-45 13 13h72" stroke={accent} stroke-width="9" />
-      <path d="M240 175v30m-104 19v-19h208v19" />
-      {[136, 240, 344].map((x) => (
-        <g transform={`translate(${x} 235)`}>
-          <rect x="-35" y="-16" width="70" height="34" rx="6" fill={tint} />
-          <circle cx="-19" cy="1" r="4" fill={ink} />
-          <path d="M-4 1h23" />
-        </g>
-      ))}
-    </g>
-  ) : (
     <g>
-      <ellipse cx="224" cy="237" rx="137" ry="19" fill={ink} opacity=".14" stroke="none" />
-      {[169, 117, 65].map((y) => (
-        <g transform={`translate(189 ${y})`}>
-          <path d="M-85 0v48a85 25 0 0 0 170 0V0" fill={tint} />
-          <path d="M-85 0v48q0 12 33 20V20" fill={accent} stroke="none" />
-          <ellipse rx="85" ry="25" fill={white} />
-          <circle cx="-57" cy="39" r="5" fill="#ffcd57" />
-          <path d="M-40 43l17 3" />
+      <circle cx="98" cy="40" r="26" fill={gold} stroke="none" />
+      <path d="M48 64a17 17 0 1 1 6-33 23 23 0 0 1 43 6 14 14 0 1 1 4 27Z" fill={base} />
+      <path d="M49 47h12l7-13 9 23 7-17 4 7h15" stroke={detail} stroke-width="2.5" />
+      <path d="M78 64v17m-36 0v-9h72v9" />
+      {[42, 78, 114].map((x) => (
+        <g transform={`translate(${x} 87)`}>
+          <rect x="-14" y="-6" width="28" height="12" rx="3" fill={shade} />
+          <path d="M-8 0h1m6 0h8" stroke={detail} />
         </g>
       ))}
-      <g transform="rotate(10 300 152)">
-        <path
-          d="M230 221v-82a69 69 0 0 1 138 0v82q-3 18-20 3-14-17-27 0-9 15-22 0-13-16-25 0-12 17-26 0-8-10-18-3z"
-          fill={white}
-        />
-        <path d="M243 140q3-36 36-49" stroke={tint} stroke-width="7" />
-        <g fill={ink}>
-          <ellipse cx="282" cy="144" rx="6" ry="12" />
-          <ellipse cx="331" cy="144" rx="6" ry="12" />
-        </g>
-        <path d="M298 159q8 12 17 0" />
-        <path d="M263 161h9m66 0h9" stroke="#ffaf80" stroke-width="7" />
-      </g>
-      <path d="M390 121l14-8m-15 24 21 1m-20 14 9 6" />
     </g>
-  )}
-  {[
-    [71, 59],
-    [405, 62],
-    [75, 225],
-  ].map(([x, y], i) => (
-    <path
-      transform={`translate(${x} ${y}) scale(${i === 1 ? 1 : 0.72})`}
-      d="M0-18Q1-1 15 0 1 1 0 18-1 1-15 0-1-1 0-18z"
-      fill={white}
-      stroke-width="2.5"
-    />
-  ))}
+  ) : kind === 'campaign-budget-agent' ? (
+    <g>
+      <circle cx="103" cy="40" r="27" fill={gold} stroke="none" />
+      <rect x="28" y="24" width="90" height="64" rx="5" fill={base} />
+      <path d="M28 36h90M36 30h1m4 0h1m4 0h1M39 78h68" />
+      {[11, 19, 14, 26, 32].map((h, i) => (
+        <rect x={42 + i * 13} y={78 - h} width="7" height={h} rx="1" fill={shade} />
+      ))}
+      <path d="M42 59l16-11 13 5 17-12" stroke={detail} />
+      <circle cx="111" cy="75" r="21" fill={base} />
+      <circle cx="111" cy="75" r="16" fill={gold} stroke="none" />
+      <path
+        d="M115 69q-1-2-5-2c-7 0-7 7 0 8s7 8 0 8q-4 0-5-2m6-17v22"
+        stroke="#172339"
+        stroke-width="2.3"
+      />
+    </g>
+  ) : kind === 'scout' ? (
+    <g>
+      <circle cx="60" cy="48" r="31" stroke="none" fill={gold} />
+      <path d="M46 22h43l17 17v51H46Z" fill={base} />
+      <path d="M89 22v17h17" fill={shade} />
+      <path d="M56 36h18m-18 13h33m-33 10h20m-20 10h16m-16 10h10" />
+      <path d="M110 75l17 17" stroke-width="7" />
+      <circle cx="94" cy="60" r="23" fill={base} />
+      <circle cx="94" cy="60" r="18" fill={shade} />
+      <path d="M85 60l6 6 13-14" stroke-width="2.8" stroke={detail} />
+    </g>
+  ) : kind === 'ghost-data' ? (
+    <g>
+      <circle cx="95" cy="43" r="28" fill={gold} stroke="none" />
+      {[68, 49, 30].map((y) => (
+        <g transform={`translate(61 ${y})`}>
+          <path d="M-27 0v18a27 10 0 0 0 54 0V0" fill={base} />
+          <ellipse rx="27" ry="10" fill={shade} />
+          <path d="M-19 14h1m6 2 5 1" />
+        </g>
+      ))}
+      <g transform="rotate(8 99 67)">
+        <path d="M78 91V64a21 21 0 1 1 42 0v27l-7-6-7 6-7-6-7 6-7-6Z" fill={base} />
+        <path d="M92 62v6m14-6v6" stroke-width="4" stroke={detail} />
+      </g>
+    </g>
+  ) : kind === 'attribution' ? (
+    <g>
+      <circle cx="57" cy="49" r="29" stroke="none" fill={gold} />
+      <path d="M77 40V24M38 54h-6v15h6m78 0h6V54h-6" fill={base} />
+      <circle cx="77" cy="21" r="4" fill={shade} />
+      <rect x="38" y="39" width="78" height="47" rx="11" fill={base} />
+      <rect x="47" y="49" width="58" height="24" rx="11" fill={shade} />
+      <path d="M63 58v6m26-6v6" stroke={detail} stroke-width="3" />
+      <path d="M113 47l-9 7 1-10a16 16 0 1 1 8 3Z" fill={base} />
+      <path d="M108 26c1-7 13-5 8 2l-4 4v1m0 5v.2" stroke={detail} stroke-width="2.5" />
+    </g>
+  ) : kind === 'forecast' ? (
+    <g>
+      <circle cx="63" cy="49" r="32" stroke="none" fill={gold} />
+      <rect x="33" y="28" width="76" height="60" rx="5" fill={base} />
+      <path d="M33 44h76M49 21v15m44-15v15" stroke-width="2.4" />
+      {[53, 64, 75].map((y) =>
+        [44, 57, 70, 83].map((x) => <rect x={x} y={y} width="6" height="4" fill={shade} />),
+      )}
+      <circle cx="103" cy="68" r="26" fill={base} />
+      <circle cx="103" cy="68" r="21" fill={shade} />
+      <path d="M103 54v14l10 6" stroke={detail} stroke-width="2.6" />
+    </g>
+  ) : null}
 </svg>
+<style>
+  .work-art {
+    aspect-ratio: 156/112;
+    border-radius: 12px;
+  }
+</style>
