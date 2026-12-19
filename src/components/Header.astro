@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+const home = Astro.url.pathname === '/';
 const links = [
   ['Experience', '/#experience'],
   ['Projects', '/#projects'],
@@ -15,8 +16,17 @@ const links = [
 </a>
 <header class="mast">
   <div class="wrap bar">
-    <a href="/" aria-label="Hakan Duran home" class="mark">
-      <img src="/hd.svg" width="53" height="36" alt="" />
+    <a
+      class:list={['mark', { 'at-intro': home }]}
+      href={home ? '#top' : '/'}
+      aria-label={home ? 'Hakan Duran, back to top' : 'Hakan Duran home'}
+    >
+      {home && (
+        <svg width="34" height="34" viewBox="33 -3 406 406" aria-hidden="true">
+          <use href="#profile-photo" />
+        </svg>
+      )}
+      <span class="mark-name">Hakan Duran<span>.</span></span>
     </a>
     <nav aria-label="Main" id="navigation">
       {links.map(([label, url]) => (
@@ -47,6 +57,17 @@ const links = [
   </div>
 </header>
 <script>
+  const title = document.querySelector('.hero h1');
+  const mark = document.querySelector('.mark')!;
+  if (title && 'IntersectionObserver' in window) {
+    const bar = document.querySelector<HTMLElement>('.mast')!;
+    const observer = new IntersectionObserver(
+      ([entry]) => mark.classList.toggle('at-intro', entry.isIntersecting),
+      { rootMargin: `-${bar.offsetHeight}px 0px 0px` },
+    );
+    observer.observe(title);
+  }
+
   const root = document.documentElement;
   const mode = document.querySelector<HTMLButtonElement>('.mode')!;
   const toggle = document.querySelector<HTMLButtonElement>('.burger')!;

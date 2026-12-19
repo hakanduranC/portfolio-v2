@@ -17,6 +17,16 @@ test('every page renders dark before scripts run and honors saved light mode in 
   }
 });
 
+test('the home link reuses the hero portrait and inner pages keep a named link', async () => {
+  const home = await html('index.html');
+  const thesis = await html('thesis/index.html');
+  assert.equal((home.match(/id="profile-photo"/g) || []).length, 1);
+  assert.match(home, /class="mark at-intro" href="#top" aria-label="Hakan Duran, back to top"/);
+  assert.match(home, /<use href="#profile-photo".*?class="mark-name">Hakan Duran/s);
+  assert.match(thesis, /class="mark" href="\/" aria-label="Hakan Duran home"/);
+  assert.doesNotMatch(thesis, /href="#profile-photo"/);
+});
+
 test('homepage describes completed thesis work and links to the reader', async () => {
   const page = await html('index.html');
   assert.match(page, /Read my master’s thesis/);
@@ -104,7 +114,9 @@ test('experience and letters can be read without opening a panel', async () => {
   const home = await html('index.html');
   assert.equal((home.match(/class="outcomes"/g) || []).length, 4);
   assert.equal((home.match(/<blockquote/g) || []).length, 3);
-  assert.match(home, /lead research for Sales and invoice processing for Finance/i);
+  assert.match(home, /fixed a problem in the Perplexity workflow/);
+  assert.match(home, /helped automate invoice processing for Finance/);
+  assert.doesNotMatch(home.replace(/<[^>]*>/g, ''), /automated lead research/i);
   assert.doesNotMatch(home, /€\s*\d|annual savings/i);
   assert.match(home, /Perplexity/);
   for (const file of ['reference-infineon', 'arbeitszeugnis-everstox', 'arbeitszeugnis-blickfeld']) {
@@ -124,6 +136,7 @@ test('experience keeps technical detail and a readable list for each employer', 
   }
   assert.match(jobs[0], /shared semantic layer/);
   assert.match(jobs[0], /independent SQL queries/);
+  assert.match(jobs[1], /existing <strong>lead research workflow<\/strong>/);
   assert.match(jobs[1], /Microsoft Intune/);
   assert.match(jobs[2], /Docker workers/);
   assert.match(jobs[3], /REST API endpoints/);
