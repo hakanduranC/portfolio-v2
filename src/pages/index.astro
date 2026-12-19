@@ -196,4 +196,33 @@ const picks = projects.filter((p) => p.data.featured).sort((a, b) => a.data.orde
   const tick = () => (clock.textContent = time.format(new Date()));
   tick();
   setInterval(tick, 15000);
+
+  // Stagger only siblings entering together, so stacked cards never wait for earlier rows.
+  const motion = matchMedia('screen and (prefers-reduced-motion: no-preference)');
+  if ('IntersectionObserver' in window && 'animate' in Element.prototype) {
+    const reveals = new Map<Element, Animation>();
+    const observer = new IntersectionObserver((entries) => {
+      if (!motion.matches) return;
+      const delays = new Map<Element, number>();
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting || reveals.has(target) || target.matches(':focus-within, :target')) continue;
+        const group = target.parentElement!;
+        const delay = delays.get(group) ?? 0;
+        delays.set(group, Math.min(delay + 100, 200));
+        const animation = target.animate(
+          [{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'translateY(0)' }],
+          { duration: 600, delay, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' },
+        );
+        reveals.set(target, animation);
+        animation.onfinish = animation.oncancel = () => reveals.delete(target);
+      }
+    });
+    document.querySelectorAll('.block-section article, #skills .skill-row').forEach((card) => {
+      observer.observe(card);
+      card.addEventListener('focusin', () => reveals.get(card)?.cancel());
+    });
+    motion.addEventListener('change', () => {
+      if (!motion.matches) reveals.forEach((animation) => animation.cancel());
+    });
+  }
 </script>
