@@ -116,7 +116,7 @@ test('experience and letters can be read without opening a panel', async () => {
   assert.equal((home.match(/<blockquote/g) || []).length, 3);
   assert.match(home, /fixed a problem in the Perplexity workflow/);
   assert.match(home, /helped automate invoice processing for Finance/);
-  assert.doesNotMatch(home.replace(/<[^>]*>/g, ''), /automated lead research/i);
+  assert.doesNotMatch(home.replace(/<[^>]*>/g, ''), /lead research/i);
   assert.doesNotMatch(home, /€\s*\d|annual savings/i);
   assert.match(home, /Perplexity/);
   for (const file of ['reference-infineon', 'arbeitszeugnis-everstox', 'arbeitszeugnis-blickfeld']) {
@@ -136,7 +136,7 @@ test('experience keeps technical detail and a readable list for each employer', 
   }
   assert.match(jobs[0], /shared semantic layer/);
   assert.match(jobs[0], /independent SQL queries/);
-  assert.match(jobs[1], /existing <strong>lead research workflow<\/strong>/);
+  assert.match(jobs[1], /existing <strong>Perplexity workflow<\/strong>/);
   assert.match(jobs[1], /Microsoft Intune/);
   assert.match(jobs[2], /Docker workers/);
   assert.match(jobs[3], /REST API endpoints/);
@@ -155,7 +155,7 @@ test('hackathons supplement the original featured work', async () => {
   const work = home.slice(home.indexOf('id="projects"'), home.indexOf('id="hackathons"'));
   for (const title of [
     'Executive Copilot',
-    'Lead research &amp; invoices',
+    'Sales &amp; finance workflows',
     'CommonRoad &amp; ARCH',
     'Yearbook',
     'FlexFit',
