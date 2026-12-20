@@ -12,8 +12,9 @@ tools: ["Python", "LangGraph", "MCP", "DuckDB", "SQL", "Docker Compose"]
 order: 1
 ---
 
-- Built a **weekly reporting pipeline** with LangGraph. Agents choose which KPI changes to investigate, and analytics tools check the totals against source data.
-- Created a **shared semantic layer** from company schemas and documentation. Domain experts reviewed the definitions used in reports and chat.
-- Connected the assistant to **20 analytics tools via MCP**. It asks for clarification when needed and can fall back to guarded, read-only SQL.
-- Built an **evaluation harness** that checks answers against independent SQL queries on company data and records each run for review.
-- Deployed the Dash application and MCP servers in Infineon’s environment with **Docker Compose** and scheduled weekly reports.
+- Built a **multi-agent pipeline** in LangGraph that turns flagged KPI changes into a weekly executive summary. Agents decide how far to drill down across four hierarchy levels and which findings to highlight.
+- Wrote **deterministic tools** to group overlapping customer, product and regional views, score each change’s impact and reconcile the report with order data without double counting.
+- Built a **conversational orchestrator** that routes follow-up questions to **20 MCP tools** or falls back to read-only **Text-to-SQL**. Guardrails check queries and prompt the assistant to clarify ambiguous requests.
+- Connected reports and chat through a **shared semantic layer** reviewed by domain experts. **Agent memory** lets managers refer back to a published finding and explore it from another angle.
+- Built an **LLM evaluation harness** that records tool calls and checks answers against independent SQL queries on company data.
+- Integrated Claude and GPT through Infineon’s **LLM gateway** and packaged the Dash app and MCP servers with **Docker Compose**.

@@ -32,7 +32,7 @@ test('homepage describes completed thesis work and links to the reader', async (
   assert.match(page, /Read my master’s thesis/);
   assert.match(page, /Feb 2026 — Mar 2026/);
   assert.match(page, /Mar 2026 — Sep 2026/);
-  assert.match(page, /2022 — Oct 2026/);
+  assert.match(page, /2022 — Expected Feb 2027/);
   assert.match(page, /IT &amp; Automation Working Student/);
   assert.match(page, /href="\/thesis"/);
   assert.doesNotMatch(page, /Conducting Master|thesis collaboration|Feb 2026 — Present/);
@@ -82,7 +82,7 @@ test('local page links and assets resolve, including the CV on every page', asyn
   const entries = await readdir(root, { recursive: true });
   for (const entry of entries.filter((name) => name.endsWith('.html'))) {
     const page = await html(entry);
-    assert.match(page, /href="\/files\/cv.pdf\?v=2026-10"[^>]*download="Hakan-Duran-CV.pdf"/);
+    assert.match(page, /href="\/files\/cv.pdf\?v=2026-12-20"[^>]*download="Hakan-Duran-CV.pdf"/);
     for (const match of page.matchAll(/(?:href|src|data)="(\/(?!\/)[^"]*)"/g)) {
       const pathname = decodeURIComponent(new URL(match[1], 'https://hakanduran.me').pathname);
       if (pathname === '/v1' || pathname.startsWith('/v1/')) continue;
@@ -183,8 +183,8 @@ test('the homepage connects AI engineering to evaluation and infrastructure', as
   assert.match(hero, /href="\/thesis"[^>]*>\s*Explore my master’s thesis/);
   assert.match(page, /B.Sc. Computer Engineering/);
   assert.match(page, /M.Sc. Informatics/);
-  assert.match(page, /25 fully correct answers/);
-  assert.match(page, /20% fewer input tokens/);
+  assert.match(page, /LLM evaluation harness/);
+  assert.match(page, /20 MCP tools/);
   assert.match(page, /Provisioned AWS infrastructure with Terraform/);
   const architecture = page.slice(page.indexOf('id="architecture"'), page.indexOf('id="hackathons"'));
   assert.match(architecture, /yearbook\/blob\/main\/docs\/diagrams\/seq-upload.png/);

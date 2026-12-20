@@ -5,16 +5,16 @@ const title = 'An Agentic LLM System for Executive Decision Support over Hierarc
 const pdf = '/files/hakan-duran-masters-thesis.pdf';
 const components = [
   {
-    title: 'Shared business definitions',
-    text: 'Domain experts reviewed how the system interprets metrics, time periods and business terms. Both the report and the chat use those definitions.',
-  },
-  {
     title: 'Weekly executive summaries',
-    text: 'Agents choose where to look more closely and which changes to highlight. Analysis tools calculate amounts, combine overlapping findings and check that the figures add up.',
+    text: 'Agents review flagged changes across 26 views and decide how far to drill down through four hierarchy levels. Tools group overlapping findings and score their impact. Before publication, the system checks that the selected findings and the remaining amounts add up to the original KPI change.',
   },
   {
     title: 'Conversational analysis',
-    text: 'The assistant checks whether an existing tool can answer a question. If none can, it can write a read-only SQL query under strict limits. A manager can ask about a specific line in an earlier report.',
+    text: 'A manager can ask, “Which customers accounted for that drop?” The orchestrator selects from 20 analytics tools exposed through MCP. For questions beyond those tools, a bounded ReAct loop generates read-only SQL. Guardrails check the query and its inputs. The assistant can ask for clarification or decline a request the data cannot support.',
+  },
+  {
+    title: 'Shared definitions and agent memory',
+    text: 'Working memory keeps track of the conversation. Semantic memory supplies business definitions that domain experts approved. Experiential memory lets the agent reuse earlier analysis steps while recalculating the figures. Shared memory gives it access to published reports.',
   },
 ];
 ---
@@ -107,9 +107,9 @@ const components = [
       <h2 id="findings-title">What the evaluation found</h2>
       <div class="findings-body">
         <p>
-          The assistant gave fully correct answers to <strong>25 of 33 questions</strong> when it tried
-          existing tools first. Going straight to SQL produced 22 fully correct answers. Trying tools
-          first used 20% fewer input tokens, but required more output tokens and model calls.
+          I checked answers against independent SQL queries and traced each tool call. On the questions
+          I evaluated, trying analytics tools first produced more fully correct answers and used fewer
+          input tokens than going straight to SQL. It also took more model calls and output tokens.
         </p>
         <p>
           Each completed weekly report passed the numerical checks. Some chat answers still missed
